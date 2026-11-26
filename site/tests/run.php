@@ -55,5 +55,18 @@ $frogs = [$f1, loadFrog($root, 2), $f3];
 check(substr_count(renderGallery($frogs), 'loading="lazy"') === 3, 'gallery lists every frog');
 check(substr_count(renderSitemap([1, 2, 3]), '<loc>') === 5, 'sitemap has root, gallery and frogs');
 
+// generates a site from fixtures
+$out = sys_get_temp_dir().'/frogsite-'.uniqid();
+exec('php '.escapeshellarg(__DIR__.'/../generate.php').' --root='.escapeshellarg($root).' --out='.escapeshellarg($out).' --count=3 2>&1', $lines, $code);
+$files = ['1/index.html', '2/index.html', '3/index.html', 'frogs/index.html', 'img/3.png', 'frog-style.css', '404.html', 'sitemap.xml', 'robots.txt'];
+check($code === 0 && array_filter($files, fn ($f) => ! is_file("{$out}/{$f}")) === [], 'generates every file');
+check(str_contains((string) @file_get_contents("{$out}/2/index.html"), 'Frog &lt;b&gt;'), 'generated page is escaped');
+check(str_contains((string) @file_get_contents("{$out}/robots.txt"), 'Sitemap: https://frogs.shadowkite.io/sitemap.xml'), 'robots.txt points to the sitemap');
+
+// fails cleanly on a missing frog
+$out2 = sys_get_temp_dir().'/frogsite-'.uniqid();
+exec('php '.escapeshellarg(__DIR__.'/../generate.php').' --root='.escapeshellarg($root).' --out='.escapeshellarg($out2).' --count=4 2>&1', $lines2, $code2);
+check($code2 === 1 && ! file_exists($out2) && ! file_exists("{$out2}.tmp") && str_contains(implode("\n", $lines2), 'Frog 4'), 'fails cleanly on a missing frog');
+
 echo $failures ? "\n{$failures} failed\n" : "\nall passed\n";
 exit($failures ? 1 : 0);

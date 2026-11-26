@@ -1,0 +1,26 @@
+/* Council of Frogs: one page per frog. Simple, frog-green, readable on phones. */
+:root { --green: #2f7d32; --dark: #13281a; --light: #eef6ea; --muted: #5d6b60; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--dark); background: var(--light); line-height: 1.5; }
+a { color: var(--green); }
+.top, .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 20px; background: var(--dark); }
+.top a, .bottom a { color: #fff; text-decoration: none; font-weight: 600; }
+.brand { font-size: 18px; }
+.bottom { justify-content: center; color: #9fb7a3; font-size: 14px; margin-top: 48px; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px 20px; }
+.frog { display: grid; gap: 28px; grid-template-columns: 1fr; }
+@media (min-width: 780px) { .frog { grid-template-columns: 1fr 1fr; align-items: start; } }
+.portrait { width: 100%; height: auto; border-radius: 20px; background: #fff; image-rendering: pixelated; }
+h1 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; }
+h2 { margin: 0 0 8px; font-size: 20px; }
+.traits { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.traits li { background: #fff; border-radius: 12px; padding: 8px 12px; font-weight: 600; }
+.traits span { display: block; font-size: 12px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.score { color: var(--muted); margin: 0 0 20px; }
+.adopt { background: #fff; border-radius: 16px; padding: 18px 20px; }
+.button { display: inline-block; margin-top: 8px; padding: 12px 20px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--dark); }
+.pager { display: flex; justify-content: space-between; margin-top: 28px; font-weight: 600; }
+.gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.gallery a { display: block; background: #fff; border-radius: 12px; padding: 6px; text-align: center; text-decoration: none; font-weight: 600; }
+.gallery img { width: 100%; height: auto; border-radius: 8px; image-rendering: pixelated; }
