@@ -35,15 +35,15 @@ check(str_contains($p2, 'Frog &lt;b&gt;&amp;&quot;x&quot;&lt;/b&gt;') && str_con
 // first and last frog navigation
 $p1 = renderFrogPage($f1, 3);
 $p3 = renderFrogPage($f3, 3);
-check(! str_contains($p1, 'href="/0"') && str_contains($p1, 'href="/2"'), 'first frog has no previous link');
-check(str_contains($p3, 'href="/2"') && ! str_contains($p3, 'href="/4"'), 'last frog has no next link');
+check(! str_contains($p1, 'href="/0/"') && str_contains($p1, 'href="/2/"'), 'first frog has no previous link');
+check(str_contains($p3, 'href="/2/"') && ! str_contains($p3, 'href="/4/"'), 'last frog has no next link');
 
 // optional rarify score
 check(! str_contains($p3, 'Rarify score') && str_contains($p1, 'Rarify score: 23'), 'optional rarify score');
 
 // seo tags and copy
 check(str_contains($p1, '<title>Council of Frogs #1 | Council of Frogs</title>')
-    && str_contains($p1, '<link rel="canonical" href="https://frogs.shadowkite.io/1">')
+    && str_contains($p1, '<link rel="canonical" href="https://frogs.shadowkite.io/1/">')
     && str_contains($p1, '<meta property="og:image" content="https://frogs.shadowkite.io/img/1.png">')
     && str_contains($p1, 'All frogs found their owners during the mint.')
     && str_contains($p1, 'https://t.me/counciloffrogs')
@@ -54,6 +54,7 @@ check(str_contains($p1, '<title>Council of Frogs #1 | Council of Frogs</title>')
 $frogs = [$f1, loadFrog($root, 2), $f3];
 check(substr_count(renderGallery($frogs), 'loading="lazy"') === 3, 'gallery lists every frog');
 check(substr_count(renderSitemap([1, 2, 3]), '<loc>') === 5, 'sitemap has root, gallery and frogs');
+check(str_contains(renderSitemap([1]), '<loc>https://frogs.shadowkite.io/1/</loc>') && str_contains(renderGallery($frogs), 'href="/1/"'), 'sitemap and gallery use the slash URLs nginx serves');
 
 // generates a site from fixtures
 $out = sys_get_temp_dir().'/frogsite-'.uniqid();

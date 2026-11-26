@@ -95,8 +95,9 @@ function renderFrogPage(array $frog, int $total): string
         $traits .= '<li><span>'.e($type).'</span> '.e($value)."</li>\n";
     }
     $score = $frog['rarify'] !== null ? '<p class="score">Rarify score: '.$frog['rarify']."</p>\n" : '';
-    $prev = $id > 1 ? '<a href="/'.($id - 1).'">&larr; #'.($id - 1).'</a>' : '<span></span>';
-    $next = $id < $total ? '<a href="/'.($id + 1).'">#'.($id + 1).' &rarr;</a>' : '<span></span>';
+    // Frog pages live at /<id>/ (a directory with index.html); nginx redirects /<id> there.
+    $prev = $id > 1 ? '<a href="/'.($id - 1).'/">&larr; #'.($id - 1).'</a>' : '<span></span>';
+    $next = $id < $total ? '<a href="/'.($id + 1).'/">#'.($id + 1).' &rarr;</a>' : '<span></span>';
     $telegram = e(TELEGRAM_URL);
     $bridge = e(BRIDGE_URL);
 
@@ -117,7 +118,7 @@ function renderFrogPage(array $frog, int $total): string
 <nav class="pager">{$prev}<a href="/frogs/">All frogs</a>{$next}</nav>
 HTML;
 
-    return layout("{$name} | Council of Frogs", $description, "/{$id}", $body, SITE_URL."/img/{$id}.png");
+    return layout("{$name} | Council of Frogs", $description, "/{$id}/", $body, SITE_URL."/img/{$id}.png");
 }
 
 function renderGallery(array $frogs): string
@@ -125,7 +126,7 @@ function renderGallery(array $frogs): string
     $items = '';
     foreach ($frogs as $frog) {
         $name = e($frog['name']);
-        $items .= "<li><a href=\"/{$frog['id']}\"><img loading=\"lazy\" src=\"/img/{$frog['id']}.png\" alt=\"{$name}\" width=\"160\" height=\"160\"><span>#{$frog['id']}</span></a></li>\n";
+        $items .= "<li><a href=\"/{$frog['id']}/\"><img loading=\"lazy\" src=\"/img/{$frog['id']}.png\" alt=\"{$name}\" width=\"160\" height=\"160\"><span>#{$frog['id']}</span></a></li>\n";
     }
     $count = count($frogs);
     $body = "<h1>All {$count} frogs</h1>\n<ul class=\"gallery\">\n{$items}</ul>";
@@ -138,7 +139,7 @@ function renderSitemap(array $ids): string
 {
     $urls = [SITE_URL.'/', SITE_URL.'/frogs/'];
     foreach ($ids as $id) {
-        $urls[] = SITE_URL."/{$id}";
+        $urls[] = SITE_URL."/{$id}/";
     }
     $locs = implode("\n", array_map(fn ($u) => "  <url><loc>{$u}</loc></url>", $urls));
 
